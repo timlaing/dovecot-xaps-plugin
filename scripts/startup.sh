@@ -7,7 +7,6 @@ export UV_LINK_MODE=copy
 
 echo "Installing development dependencies..."
 uv pip install \
-  -r requirements.txt \
   -r requirements-dev.txt \
   --upgrade \
   --config-settings editable_mode=compat

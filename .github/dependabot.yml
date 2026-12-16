@@ -6,3 +6,12 @@ updates:
       interval: weekly
     labels:
       - dependencies
+  # Owns requirements-dev.txt, the single hand-maintained dependency list.
+  # With no generated copy in .pre-commit-config.yaml there is nothing to
+  # regenerate, so Dependabot's PR is complete on its own.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies

@@ -18,8 +18,10 @@ repos:
       - id: name-tests-test
         args:
           - --pytest-test-first
+  # Ruff and yamllint run from their upstream hook repos. Keep each rev in
+  # step with the matching pin in requirements-dev.txt, the single source.
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
+    # Ruff version; bump together with the ruff pin in requirements-dev.txt.
     rev: v0.16.5
     hooks:
       # Run the linter.
@@ -48,6 +50,7 @@ repos:
         stages: [commit-msg]
         always_run: true # This might not be necessary.
   - repo: https://github.com/adrienverge/yamllint.git
+    # Bump together with the yamllint pin in requirements-dev.txt.
     rev: v1.38.0
     hooks:
       - id: yamllint
@@ -65,17 +68,3 @@ repos:
           - prettier-plugin-sort-json
           - "@prettier/plugin-xml"
         pass_filenames: true
-      - id: check-prek-deps
-        name: Check prek dependency sync
-        language: python
-        entry: python3 scripts/sync_prek_deps.py --check
-        additional_dependencies:
-          # BEGIN GENERATED REQUIREMENTS
-          - prek
-          - ruff
-          # END GENERATED REQUIREMENTS
-        args:
-          - requirements.txt
-          - requirements-dev.txt
-        files: ^(requirements.*\.txt|\.pre-commit-config\.yaml)$
-        pass_filenames: false

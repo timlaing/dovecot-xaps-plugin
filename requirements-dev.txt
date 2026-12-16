@@ -1,2 +1,7 @@
+# Single hand-maintained dependency list for the prek tooling. Dependabot's
+# pip ecosystem keeps these pins fresh; there is no generated copy to sync.
 prek
-ruff
+# Keep this pin in step with the ruff-pre-commit rev in .pre-commit-config.yaml.
+ruff==0.16.5
+# Keep this pin in step with the yamllint rev in .pre-commit-config.yaml.
+yamllint==1.38.0
